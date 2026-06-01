@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend Click AI - Монгол poster prompt + Kling 4K guide</title>
+  <meta name="description" content="Улаанбаатар, Хөвсгөл, Тэрэлж cinematic travel poster prompt болон Kling 4K video prompt guide.">
+  <style>
+    :root {
+      --bg: #07080c;
+      --panel: rgba(255, 255, 255, 0.065);
+      --panel-strong: rgba(255, 255, 255, 0.11);
+      --text: #f6f3ec;
+      --muted: rgba(246, 243, 236, 0.68);
+      --soft: rgba(246, 243, 236, 0.44);
+      --gold: #d4a65c;
+      --ice: #9fd8ff;
+      --lime: #b7ff2a;
+      --line: rgba(255, 255, 255, 0.14);
+      --shadow: 0 32px 120px rgba(0, 0, 0, 0.42);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(68, 126, 255, 0.22), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(212, 166, 92, 0.12), transparent 24%),
+        linear-gradient(135deg, #07080c 0%, #0c1220 46%, #050507 100%);
+      color: var(--text);
+      font-family: Inter, Manrope, "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 70%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(1200px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 8, 12, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 15px;
+    }
+
+    .brand span { color: var(--lime); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+      padding: 72px 0 64px;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 640px;
+      box-shadow: var(--shadow);
+      background: #111;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 640px;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent 44%);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      z-index: 2;
+      width: min(360px, calc(100% - 44px));
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(7, 8, 12, 0.52);
+      backdrop-filter: blur(18px);
+    }
+
+    .floating-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 20px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 48px;
+      height: 2px;
+      background: var(--lime);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Impact, "Arial Narrow", "Roboto Condensed", sans-serif;
+      font-size: clamp(58px, 8vw, 126px);
+      line-height: 0.86;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .hero-lede {
+      margin: 28px 0 0;
+      width: min(620px, 100%);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .button.primary {
+      background: var(--text);
+      color: #090a0f;
+      border-color: var(--text);
+    }
+
+    .section {
+      padding: 88px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 34px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(38px, 5vw, 74px);
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 710px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .guide-image {
+      position: relative;
+      overflow: hidden;
+      margin: 0 0 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.055);
+      box-shadow: 0 24px 90px rgba(0,0,0,0.28);
+    }
+
+    .guide-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .guide-image figcaption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(7, 8, 12, 0.58);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .step {
+      padding: 24px;
+      min-height: 168px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+    }
+
+    .step b {
+      color: var(--gold);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .step h3 {
+      margin: 16px 0 10px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .poster-list {
+      display: grid;
+      gap: 28px;
+    }
+
+    .poster-card {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 28px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,255,255,0.095), rgba(255,255,255,0.04));
+      border-radius: 8px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.25);
+    }
+
+    .poster-media {
+      position: relative;
+      align-self: start;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #111;
+    }
+
+    .poster-media img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-index {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      padding: 8px 10px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .poster-copy {
+      min-width: 0;
+      padding: 4px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .poster-copy h3 {
+      margin: 0;
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .poster-copy h4 {
+      margin: 12px 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 26px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .poster-copy > p:not(.eyebrow) {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 720px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .tag-row span {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ghost-link {
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .prompt-box {
+      margin-top: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      background: rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+
+    .prompt-box summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 850;
+      color: var(--text);
+    }
+
+    .prompt-box[open] summary {
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .copy-btn {
+      margin: 14px 16px 0;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      max-height: 420px;
+      overflow: auto;
+      white-space: pre-wrap;
+      color: rgba(255,255,255,0.82);
+      font: 12px/1.55 "Cascadia Mono", Consolas, monospace;
+    }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .note {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+    }
+
+    .note h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .note ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--soft);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero, .section-head, .poster-card, .steps, .note-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 42px;
+        gap: 28px;
+      }
+      .hero-visual, .hero-visual img {
+        min-height: 520px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 28px, 1200px); }
+      .hero-visual, .hero-visual img { min-height: 420px; }
+      .poster-card { padding: 14px; }
+      h1 { font-size: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#">Trend Click <span>AI</span></a>
+      <div class="nav-links">
+        <a href="#guide">Ашиглах заавар</a>
+        <a href="#posters">Poster prompt</a>
+        <a href="#kling">Kling 4K</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="shell hero">
+      <div class="hero-visual">
+        <img src="UB.png" alt="Ulaanbaatar luxury cinematic poster">
+        <div class="floating-card">
+          <p>Улаанбаатар, Хөвсгөл, Тэрэлжийн premium tourism poster prompt болон Kling video prompt-ийг нэг дор цуглуулсан guide.</p>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">Prompt guide · Kling 4K</div>
+        <h1>Монгол<br>poster<br>prompt</h1>
+        <p class="hero-lede">Trenddalkak-style regional poster prompt page-ийг Монгол хувилбараар шинэчиллээ. Зураг үүсгэх GPT prompt, хөдөлгөөнт poster хийх Kling prompt, ашиглах дараалал бүгд энд байна.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#posters">Prompt харах</a>
+          <a class="button" href="#guide">Заавар унших</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Kling 4K<br>ашиглах арга</h2>
+          <p>Эхлээд image prompt-оор poster visual үүсгэнэ. Дараа нь үүссэн poster-оо Kling дээр video prompt-той хамт оруулж, typography тогтвортой үлдэх cinematic motion poster болгон хөдөлгөөнд оруулна.</p>
+        </div>
+        <figure class="guide-image">
+          <img src="zaavar.png" alt="Kling AI дээр video үүсгэх заавар">
+          <figcaption>Kling AI дээр video үүсгэх заавар</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <b>Step 01</b>
+            <h3>GPT Image prompt ашигла</h3>
+            <p>Доорх poster бүрийн GPT Image prompt-ийг copy хийгээд image generator дээр vertical cinematic poster үүсгэнэ.</p>
+          </div>
+          <div class="step">
+            <b>Step 02</b>
+            <h3>Kling дээр Video Generate</h3>
+            <p>Kling рүү ороод Video Generate хэсгээс mode сонгоно. Poster image-ээ reference болгож оруулна.</p>
+          </div>
+          <div class="step">
+            <b>Step 03</b>
+            <h3>4K motion poster гарга</h3>
+            <p>Kling prompt-оо paste хийгээд typography fixed, scenery moving гэсэн зарчмаар cinematic 4K video үүсгэнэ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="posters">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Poster<br>prompt pack</h2>
+          <p>Toggle дээр дарж prompt-оо дэлгэнэ. Copy button нь тухайн prompt-ийг шууд clipboard руу хуулна. Зураг болон video preview link-үүд локал asset-ууд руу холбогдсон.</p>
+        </div>
+        <div class="poster-list">
+          
+      <article class="poster-card" id="ulaanbaatar">
+        <div class="poster-media">
+          <img src="UB.png" alt="Улаанбаатар cinematic travel poster" loading="lazy">
+          <div class="poster-index">01</div>
+        </div>
+        <div class="poster-copy">
+          <p class="eyebrow">Хотын poster prompt</p>
+          <h3>Улаанбаатар</h3>
+          <h4>Тэнгэр, тал, маргаашийн хот</h4>
+          <p>Улаанбаатарыг Bogd Khan уулын хормой, Tuul гол, төв skyline, business energy, future urban growth гэсэн premium city-branding өнцгөөр харуулна.</p>
+          <div class="tag-row"><span>Blue hour</span><span>Capital energy</span><span>City branding</span></div>
+          <div class="actions">
+            <a class="ghost-link" href="UB.png" target="_blank">Poster нээх</a>
+            <a class="ghost-link" href="UB VIDEO.mp4" target="_blank">Video preview</a>
+          </div>
+          <details class="prompt-box">
+            <summary>GPT Image prompt харах</summary>
+            <button class="copy-btn" data-copy-target="ulaanbaatar-gpt">Copy GPT prompt</button>
+            <pre id="ulaanbaatar-gpt">{
+  &quot;type&quot;: &quot;vertical cinematic travel and city branding poster&quot;,
+  &quot;format&quot;: &quot;tall 2:3 vertical poster, luxury editorial tourism campaign layout&quot;,
+  &quot;theme&quot;: &quot;ULAANBAATAR as a rising Central Asian capital blending mountain horizon, modern skyline, steppe heritage, winter-light atmosphere, business energy, and future urban growth&quot;,
+  &quot;theme&quot;: &quot;ULAANBAATAR as a real Mongolian capital in a mountain valley, blending the Bogd Khan Mountain backdrop, central city skyline, Sukhbaatar Square, steppe-edge atmosphere, business energy, and future urban growth&quot;,
+  &quot;headline&quot;: &quot;ULAANBAATAR&quot;,
+  &quot;top_tagline&quot;: &quot;MONGOLIA&#x27;S RISING CAPITAL&quot;,
+  &quot;main_subtitle&quot;: &quot;THE CITY OF SKY, STEPPE AND TOMORROW&quot;,
+  &quot;visual_scene&quot;: {
+    &quot;location&quot;: &quot;blue hour aerial view of Ulaanbaatar skyline above the Tuul River valley&quot;,
+    &quot;landmarks&quot;: &quot;Blue Sky Tower and Shangri-La complex anchoring the modern center skyline, Sukhbaatar Square geometry visible below, Zaisan hill lights in the distance, Bogd Khan Mountain forming a dramatic silhouette behind the city, illuminated bridges over the Tuul River, dense modern glass towers, glowing Peace Avenue traffic trails, warm apartment window lights, winter haze and crisp mountain air&quot;,
+    &quot;mood&quot;: &quot;premium, ambitious, cinematic, futuristic, global, energetic, luxury travel campaign aesthetic with a distinct Mongolian capital identity&quot;,
+    &quot;color_palette&quot;: &quot;deep navy sky, warm amber sunset horizon, electric city lights, matte gold typography, teal reflections on the Tuul River, subtle icy blue atmospheric haze&quot;,
+    &quot;lighting&quot;: &quot;high contrast blue hour lighting with glowing skyscraper windows, reflective river highlights, dramatic cinematic clouds, atmospheric haze, crisp winter clarity, mountain backlight&quot;
+    &quot;location&quot;: &quot;blue hour aerial view from the Zaisan and Bogd Khan Mountain foothills looking north across the Tuul River toward central Ulaanbaatar&quot;,
+    &quot;landmarks&quot;: &quot;real central Ulaanbaatar geography: the Tuul River running along the southern edge of the city in the foreground, Zaisan hill and the Bogd Khan Mountain foothills behind the camera viewpoint, Blue Sky Tower near Sukhbaatar Square as the central skyline anchor, Shangri-La complex beside the central business district, Sukhbaatar Square visible as a broad open civic plaza, Government Palace axis, Peace Avenue light trails crossing the city, dense apartment districts and office towers spreading across the valley, low mountain ridges enclosing the northern horizon, crisp winter haze and authentic Ulaanbaatar urban texture&quot;,
+    &quot;mood&quot;: &quot;premium, ambitious, cinematic, realistic, global, energetic, luxury travel campaign aesthetic with a distinct Mongolian capital identity&quot;,
+    &quot;color_palette&quot;: &quot;deep navy sky, warm amber sunset horizon, electric city lights, matte gold typography, cool blue winter shadows, subtle teal highlights on icy river surfaces and city glass&quot;,
+    &quot;lighting&quot;: &quot;high contrast blue hour lighting with glowing office and apartment windows, realistic streetlight grids, dramatic cinematic clouds, atmospheric winter haze, crisp mountain-valley clarity&quot;
+  },
+  &quot;layout&quot;: {
+    &quot;composition&quot;: &quot;minimal editorial typography concentrated at the top, massive skyline and mountain cityscape image occupying most of the poster, cinematic depth and luxury tourism campaign balance&quot;,
+    &quot;composition&quot;: &quot;minimal editorial typography concentrated at the top, realistic Ulaanbaatar mountain-valley cityscape occupying most of the poster, correct south-to-north aerial perspective from Zaisan toward the city center, cinematic depth and luxury tourism campaign balance&quot;,
+    &quot;sections&quot;: [
+      {
+        &quot;title&quot;: &quot;top micro headline&quot;,
+        &quot;title&quot;: &quot;feature strip&quot;,
+        &quot;position&quot;: &quot;below subtitle&quot;,
+        &quot;labels&quot;: [
+          &quot;TUUL RIVER — THE FLOW OF THE CITY&quot;,
+          &quot;TUUL RIVER — SOUTHERN EDGE OF THE CITY&quot;,
+          &quot;SUKHBAATAR SQUARE — CENTER · STATE · CITY&quot;,
+          &quot;BLUE SKY TOWER — VISION · HEIGHT · ICON&quot;,
+          &quot;PEACE AVENUE — DRIVEN BY SPEED&quot;,
+          &quot;NOMADIC HERITAGE — CONNECTING PAST AND FUTURE&quot;,
+          &quot;URBAN FUTURE — SCALE · LIGHT · IMPACT&quot;
+          &quot;BOGD KHAN MOUNTAIN — SCALE · LIGHT · HORIZON&quot;
+        ]
+      },
+      {
+      &quot;busy UI graphics&quot;,
+      &quot;borders&quot;,
+      &quot;people&quot;,
+      &quot;incorrect Ulaanbaatar geography&quot;,
+      &quot;Tuul River cutting through the city center&quot;,
+      &quot;Bogd Khan Mountain on the northern side of the city&quot;,
+      &quot;Zaisan hill far north of downtown&quot;,
+      &quot;random fantasy skyline&quot;,
+      &quot;generic riverfront megacity&quot;,
+      &quot;incorrect Seoul landmarks&quot;,
+      &quot;Lotte World Tower&quot;,
+      &quot;Namsan Seoul Tower&quot;,
+      &quot;Shanghai skyline&quot;
+    ]
+  },
+  &quot;rendering_style&quot;: &quot;ultra realistic aerial cityscape photography blended with premium graphic design typography, sharp print-quality details, cinematic atmosphere, luxury tourism campaign poster, strong premium Asian megacity poster mood adapted for Ulaanbaatar, no infographic graphics, no Korean text, no Cyrillic text, no traditional Mongolian script, clean premium layout&quot;
+  &quot;rendering_style&quot;: &quot;ultra realistic aerial cityscape photography blended with premium graphic design typography, sharp print-quality details, cinematic atmosphere, luxury tourism campaign poster, real Ulaanbaatar location accuracy, south-side Zaisan to central city perspective, Bogd Khan Mountain and Tuul River placed correctly, no infographic graphics, no Korean text, no Cyrillic text, no traditional Mongolian script, clean premium layout&quot;
+}</pre>
+          </details>
+          <details class="prompt-box">
+            <summary>Kling 4K video prompt харах</summary>
+            <button class="copy-btn" data-copy-target="ulaanbaatar-kling">Copy Kling prompt</button>
+            <pre id="ulaanbaatar-kling">Ultra cinematic 5-second motion poster animation of SEOUL at blue hour, based on a luxury vertical travel poster.
+Keep all typography perfectly fixed and stable in place — the large “SEOUL” title and all editorial text remain completely still like a premium printed poster floating above the city.The city itself becomes alive:
+dramatic cinematic clouds slowly drifting across the deep navy sky,
+soft atmospheric haze moving subtly between skyscrapers,
+thousands of Seoul building lights flickering and glowing naturally,
+traffic light trails flowing dynamically along riverside highways,
+Han River reflections shimmering with teal and gold motion,
+small illuminated boats and river cruises moving smoothly across the water.The skyline should feel alive and futuristic:
+Lotte World Tower glowing intensely at center,
+Namsan Seoul Tower softly blinking in the distance,
+subtle animated light pulses across Yeouido and Jamsil skyscrapers.Motion style:
+elegant, smooth, cinematic, premium tourism campaign aesthetic,
+slightly accelerated environmental motion for dramatic effect,
+not chaotic — controlled luxury energy like a futuristic megacity ad.Camera:
+very subtle cinematic push-in toward the skyline,
+micro parallax depth between foreground river, midground skyline, and background mountains.Lighting:
+high contrast blue hour,
+warm orange horizon fading into deep navy sky,
+gold typography remains crisp and static,
+reflections dancing softly on the Han River.Style references:
+luxury skyline campaign film,
+futuristic Asian megacity editorial commercial,
+ultra realistic,
+sharp details,
+no extra objects,
+no people,
+no distortion of text,
+vertical 2:3 aspect ratio.</pre>
+          </details>
+        </div>
+      </article>
+
+
+      <article class="poster-card" id="khuvsgul">
+        <div class="poster-media">
+          <img src="HUVSGUL.png" alt="Хөвсгөл cinematic travel poster" loading="lazy">
+          <div class="poster-index">02</div>
+        </div>
+        <div class="poster-copy">
+          <p class="eyebrow">Байгалийн poster prompt</p>
+          <h3>Хөвсгөл</h3>
+          <h4>Тэнгэр, ой, нам гүмийн нуур</h4>
+          <p>Хөвсгөл нуурыг crystal-blue water, тайга ой, уулсын horizon, luxury wilderness travel mood-той cinematic travel poster болгож хувиргана.</p>
+          <div class="tag-row"><span>Blue pearl</span><span>Alpine lake</span><span>Wilderness</span></div>
+          <div class="actions">
+            <a class="ghost-link" href="HUVSGUL.png" target="_blank">Poster нээх</a>
+            <a class="ghost-link" href="HUVSGUL VIDEO.mp4" target="_blank">Video preview</a>
+          </div>
+          <details class="prompt-box">
+            <summary>GPT Image prompt харах</summary>
+            <button class="copy-btn" data-copy-target="khuvsgul-gpt">Copy GPT prompt</button>
+            <pre id="khuvsgul-gpt">{
+  &quot;type&quot;: &quot;vertical cinematic travel and lake branding poster&quot;,
+  &quot;format&quot;: &quot;tall 2:3 vertical poster, luxury editorial tourism campaign layout&quot;,
+  &quot;theme&quot;: &quot;KHUVSGUL LAKE as a pristine northern Mongolian alpine lake blending crystal-blue water, taiga forests, mountain horizons, nomadic serenity and luxury wilderness travel aesthetics&quot;,
+  &quot;headline&quot;: &quot;KHUVSGUL&quot;,
+  &quot;top_tagline&quot;: &quot;MONGOLIA&#x27;S BLUE PEARL&quot;,
+  &quot;main_subtitle&quot;: &quot;THE LAKE OF SKY, FOREST AND SILENCE&quot;,
+  &quot;visual_scene&quot;: {
+    &quot;location&quot;: &quot;golden blue-hour aerial view of Khuvsgul Lake in northern Mongolia, overlooking crystal-clear turquoise water, forested shoreline, distant mountain ridges and untouched wilderness&quot;,
+    &quot;landmarks&quot;: &quot;Khuvsgul Lake stretching toward the horizon with glassy blue reflections, taiga pine forests along the shore, dramatic Sayan mountain ridges in the distance, small luxury lakeside ger camp or wooden retreat lights, curving lakeside road, quiet boat trail on the water, soft mist above the shoreline, vast open Mongolian sky&quot;,
+    &quot;mood&quot;: &quot;peaceful, premium, cinematic, pristine, luxurious, natural, spiritual, remote and dreamlike alpine lake atmosphere&quot;,
+    &quot;color_palette&quot;: &quot;deep sapphire lake water, turquoise shoreline reflections, emerald taiga forests, warm golden sunset tones, soft cream-gold typography, cool mountain blues, subtle amber retreat lights&quot;,
+    &quot;lighting&quot;: &quot;bright warm sunset lighting blended with cinematic blue hour atmosphere, glowing lake reflections, soft mist, vivid forest greens, crisp alpine clarity, warm highlights on the mountain horizon and radiant skies&quot;
+  },
+  &quot;layout&quot;: {
+    &quot;composition&quot;: &quot;same premium editorial poster composition with typography concentrated at the top, massive cinematic lake and mountain landscape occupying most of the poster, balanced luxury wilderness tourism campaign structure&quot;,
+    &quot;sections&quot;: [
+      {
+        &quot;title&quot;: &quot;top micro headline&quot;,
+        &quot;position&quot;: &quot;top center&quot;,
+        &quot;labels&quot;: [
+          &quot;MONGOLIA&#x27;S BLUE PEARL&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;main title&quot;,
+        &quot;position&quot;: &quot;upper center&quot;,
+        &quot;labels&quot;: [
+          &quot;KHUVSGUL&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;subtitle&quot;,
+        &quot;position&quot;: &quot;below main title&quot;,
+        &quot;labels&quot;: [
+          &quot;THE LAKE OF SKY, FOREST AND SILENCE&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;feature strip&quot;,
+        &quot;position&quot;: &quot;below subtitle&quot;,
+        &quot;labels&quot;: [
+          &quot;KHUVSGUL LAKE — THE BLUE PEARL OF MONGOLIA&quot;,
+          &quot;TAIGA FORESTS — NATURE · SILENCE · WONDER&quot;,
+          &quot;MOUNTAIN HORIZON — SCALE · LIGHT · ESCAPE&quot;,
+          &quot;WILDERNESS RETREATS — PEACE BESIDE THE WATER&quot;,
+          &quot;NORTHERN ENERGY — DRIVEN BY WIND AND SKY&quot;,
+          &quot;LAKE FUTURE — BEAUTY · FREEDOM · STILLNESS&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;left slogan block&quot;,
+        &quot;position&quot;: &quot;bottom left&quot;,
+        &quot;labels&quot;: [
+          &quot;LAKE OF DREAMS&quot;,
+          &quot;WATER OF THE SKY&quot;,
+          &quot;MONGOLIA&#x27;S ESCAPE&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;left paragraph&quot;,
+        &quot;position&quot;: &quot;below left slogan&quot;,
+        &quot;labels&quot;: [
+          &quot;WHERE ANCIENT FORESTS MEET ENDLESS BLUE WATER, AND SILENCE MOVES WITH THE WIND.&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;right slogan&quot;,
+        &quot;position&quot;: &quot;bottom right&quot;,
+        &quot;labels&quot;: [
+          &quot;SEE IT. FEEL IT. BREATHE IT.&quot;,
+          &quot;KHUVSGUL&quot;,
+          &quot;BUILT BY NATURE&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;footer&quot;,
+        &quot;position&quot;: &quot;bottom center&quot;,
+        &quot;labels&quot;: [
+          &quot;WILD BY NATURE. TIMELESS BY DESIGN.&quot;
+        ]
+      }
+    ]
+  },
+  &quot;typography&quot;: {
+    &quot;main_title&quot;: &quot;very large condensed sans-serif uppercase typography, matte cream-gold color, narrow spacing, inspired by luxury cinematic wilderness tourism posters&quot;,
+    &quot;supporting_text&quot;: &quot;small uppercase editorial sans-serif typography with subtle spacing, elegant and cinematic&quot;,
+    &quot;decorative_elements&quot;: &quot;minimal thin divider lines only, no icons, no infographic symbols, no extra illustrations&quot;
+  },
+  &quot;style_reference&quot;: {
+    &quot;inspiration&quot;: &quot;premium cinematic wilderness and alpine lake tourism posters with warm northern summer atmosphere&quot;,
+    &quot;design_language&quot;: &quot;minimal luxury editorial poster, bright cinematic aerial lake photography, pristine blue water and taiga forest travel aesthetic&quot;,
+    &quot;maintain&quot;: [
+      &quot;same overall composition&quot;,
+      &quot;same typography hierarchy&quot;,
+      &quot;same cinematic layout structure&quot;,
+      &quot;same premium poster balance&quot;
+    ],
+    &quot;avoid&quot;: [
+      &quot;tropical island mood&quot;,
+      &quot;palm trees&quot;,
+      &quot;ocean coastline&quot;,
+      &quot;beaches&quot;,
+      &quot;Korean text&quot;,
+      &quot;Mongolian Cyrillic text&quot;,
+      &quot;traditional script text&quot;,
+      &quot;infographic icons&quot;,
+      &quot;busy graphics&quot;,
+      &quot;people&quot;,
+      &quot;borders&quot;
+    ]
+  },
+  &quot;rendering_style&quot;: &quot;ultra realistic aerial alpine lake photography blended with premium graphic design typography, bright warm cinematic atmosphere, pristine sapphire water, lush taiga forest, glowing lake reflections, sharp print-quality details, luxury wilderness tourism campaign poster, peaceful Khuvsgul Blue Pearl mood, same composition and layout structure as the original poster&quot;
+}</pre>
+          </details>
+          <details class="prompt-box">
+            <summary>Kling 4K video prompt харах</summary>
+            <button class="copy-btn" data-copy-target="khuvsgul-kling">Copy Kling prompt</button>
+            <pre id="khuvsgul-kling">Ultra cinematic 4-second motion poster animation of KHUVSGUL LAKE at golden blue hour, based on a luxury vertical wilderness travel poster. Keep all typography perfectly fixed and stable. The giant gold “KHUVSGUL” title and all editorial typography remain completely still, crisp, and print-like above the lake landscape.
+
+Only the scenery moves beneath the text: dramatic clouds drift slowly across the warm northern sunset sky, soft alpine mist glides above the lake and taiga shoreline, golden rays shift through clouds and reflect across crystal-blue water. Deep sapphire lake water shimmers with turquoise, teal, and icy blue reflections. Gentle ripples move across Khuvsgul Lake, small waves touch the stony shore, distant lakeside ger camp and wooden retreat lights slowly glow as evening arrives, a few tiny boats drift smoothly on the quiet horizon.
+
+The scene feels pristine, natural, remote and dreamlike: endless Khuvsgul Lake stretching toward distant Sayan mountain ridges, dark pine forests along the shore, untouched Mongolian wilderness breathing in calm northern wind, warm shoreline lights flickering gently, sunset fading into deep blue twilight.
+
+Motion style: elegant, smooth, cinematic, premium wilderness tourism campaign, slightly accelerated environmental motion, peaceful but grand alpine lake energy, controlled luxury motion, never chaotic.
+
+Camera: very subtle push-in toward the lake shoreline, micro parallax between foreground water, midground taiga forest, distant mountains and sky, gentle aerial drift for scale and serenity.
+
+Lighting: high contrast golden-hour into blue hour, warm amber sunset fading into deep navy northern sky, gold typography stays perfectly sharp and static, reflections dancing softly across sapphire water.
+
+Mood: luxury Mongolian alpine lake paradise, ultra realistic wilderness editorial commercial, sharp landscape details, pristine taiga forest, remote lakeside retreat blended with untouched nature.
+
+Negative prompt: no people, no crowds, no Korean text, no Cyrillic text, no Mongolian script, no city skyline, no ocean, no beach, no palm trees, no volcanic island, no Jeju, no Hallasan, no text distortion, no typography movement, no warped letters, no flickering title, no chaotic camera, no fantasy landscape, no low quality, no blur.
+
+Vertical 2:3 aspect ratio.</pre>
+          </details>
+        </div>
+      </article>
+
+
+      <article class="poster-card" id="terelj">
+        <div class="poster-media">
+          <img src="TERELJ.png" alt="Тэрэлж cinematic travel poster" loading="lazy">
+          <div class="poster-index">03</div>
+        </div>
+        <div class="poster-copy">
+          <p class="eyebrow">Үндэсний паркийн poster prompt</p>
+          <h3>Тэрэлж</h3>
+          <h4>Чулуу, тэнгэр, чимээгүйн хөндий</h4>
+          <p>Тэрэлжийг Turtle Rock, Aryabal temple, granite valley, river, pine forest, ger camp light бүхий premium Mongolian wilderness campaign болгож өгнө.</p>
+          <div class="tag-row"><span>Granite valley</span><span>National park</span><span>Nomadic escape</span></div>
+          <div class="actions">
+            <a class="ghost-link" href="TERELJ.png" target="_blank">Poster нээх</a>
+            <a class="ghost-link" href="TERELJ VIDEO.mp4" target="_blank">Video preview</a>
+          </div>
+          <details class="prompt-box">
+            <summary>GPT Image prompt харах</summary>
+            <button class="copy-btn" data-copy-target="terelj-gpt">Copy GPT prompt</button>
+            <pre id="terelj-gpt">{
+  &quot;type&quot;: &quot;vertical cinematic travel and nature branding poster&quot;,
+  &quot;format&quot;: &quot;tall 2:3 vertical poster, luxury editorial tourism campaign layout&quot;,
+  &quot;theme&quot;: &quot;TERELJ as a dramatic Mongolian national park blending granite mountains, open steppe valleys, pine forests, rivers, nomadic heritage and luxury wilderness travel aesthetics&quot;,
+  &quot;headline&quot;: &quot;TERELJ&quot;,
+  &quot;top_tagline&quot;: &quot;MONGOLIA&#x27;S WILD SANCTUARY&quot;,
+  &quot;main_subtitle&quot;: &quot;THE VALLEY OF STONE, SKY AND SILENCE&quot;,
+  &quot;visual_scene&quot;: {
+    &quot;location&quot;: &quot;golden blue-hour aerial view of Gorkhi-Terelj National Park, overlooking granite rock formations, winding river valleys, pine forests and endless Mongolian steppe&quot;,
+    &quot;landmarks&quot;: &quot;Turtle Rock rising from the valley as the central natural icon, Aryabal Meditation Temple on the hillside, dramatic granite cliffs and boulder fields, winding Terelj River reflecting golden light, scattered luxury ger camps glowing softly in the valley, pine-covered slopes, horse trails across open grassland, distant mountain ridges beneath cinematic clouds&quot;,
+    &quot;mood&quot;: &quot;premium, cinematic, peaceful, adventurous, spiritual, natural, luxurious, vast and dreamlike Mongolian wilderness atmosphere&quot;,
+    &quot;color_palette&quot;: &quot;deep green pine forests, warm golden grasslands, cool granite gray rock faces, turquoise river reflections, amber camp lights, matte cream-gold typography, deep blue evening sky&quot;,
+    &quot;lighting&quot;: &quot;warm sunset lighting blended with cinematic blue hour atmosphere, glowing river reflections, soft valley haze, golden highlights on granite cliffs, crisp mountain air and radiant skies&quot;
+  },
+  &quot;layout&quot;: {
+    &quot;composition&quot;: &quot;minimal editorial typography concentrated at the top, massive cinematic national park landscape occupying most of the poster, balanced luxury wilderness tourism campaign structure&quot;,
+    &quot;sections&quot;: [
+      {
+        &quot;title&quot;: &quot;top micro headline&quot;,
+        &quot;position&quot;: &quot;top center&quot;,
+        &quot;labels&quot;: [
+          &quot;MONGOLIA&#x27;S WILD SANCTUARY&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;main title&quot;,
+        &quot;position&quot;: &quot;upper center&quot;,
+        &quot;labels&quot;: [
+          &quot;TERELJ&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;subtitle&quot;,
+        &quot;position&quot;: &quot;below main title&quot;,
+        &quot;labels&quot;: [
+          &quot;THE VALLEY OF STONE, SKY AND SILENCE&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;feature strip&quot;,
+        &quot;position&quot;: &quot;below subtitle&quot;,
+        &quot;labels&quot;: [
+          &quot;TURTLE ROCK — THE ICON OF THE VALLEY&quot;,
+          &quot;ARYABAL TEMPLE — PEACE · HEIGHT · WONDER&quot;,
+          &quot;TERELJ RIVER — LIGHT · MOTION · ESCAPE&quot;,
+          &quot;GRANITE VALLEYS — SCALE ABOVE THE STEPPE&quot;,
+          &quot;NOMADIC RETREATS — SILENCE UNDER THE SKY&quot;,
+          &quot;WILD FUTURE — BEAUTY · FREEDOM · STILLNESS&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;left slogan block&quot;,
+        &quot;position&quot;: &quot;bottom left&quot;,
+        &quot;labels&quot;: [
+          &quot;VALLEY OF DREAMS&quot;,
+          &quot;LAND OF STONE LIGHT&quot;,
+          &quot;MONGOLIA&#x27;S ESCAPE&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;left paragraph&quot;,
+        &quot;position&quot;: &quot;below left slogan&quot;,
+        &quot;labels&quot;: [
+          &quot;WHERE ANCIENT GRANITE MEETS OPEN STEPPE, AND SILENCE MOVES WITH THE WIND.&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;right slogan&quot;,
+        &quot;position&quot;: &quot;bottom right&quot;,
+        &quot;labels&quot;: [
+          &quot;SEE IT. FEEL IT. BREATHE IT.&quot;,
+          &quot;TERELJ&quot;,
+          &quot;BUILT BY NATURE&quot;
+        ]
+      },
+      {
+        &quot;title&quot;: &quot;footer&quot;,
+        &quot;position&quot;: &quot;bottom center&quot;,
+        &quot;labels&quot;: [
+          &quot;WILD BY NATURE. TIMELESS BY DESIGN.&quot;
+        ]
+      }
+    ]
+  },
+  &quot;typography&quot;: {
+    &quot;main_title&quot;: &quot;very large condensed sans-serif uppercase typography, matte cream-gold color, narrow spacing, inspired by luxury cinematic wilderness tourism posters&quot;,
+    &quot;supporting_text&quot;: &quot;small uppercase editorial sans-serif typography with subtle spacing, minimal and cinematic&quot;,
+    &quot;decorative_elements&quot;: &quot;minimal thin divider lines only, no icons, no infographic symbols, no extra illustrations&quot;
+  },
+  &quot;style_reference&quot;: {
+    &quot;inspiration&quot;: &quot;premium cinematic Asian nature tourism posters with warm wilderness atmosphere&quot;,
+    &quot;design_language&quot;: &quot;minimal luxury editorial poster, cinematic aerial national park photography, high-end Mongolian wilderness travel aesthetic&quot;,
+    &quot;avoid&quot;: [
+      &quot;ocean coastline&quot;,
+      &quot;beaches&quot;,
+      &quot;ports&quot;,
+      &quot;bridges&quot;,
+      &quot;skyscraper skyline&quot;,
+      &quot;Korean text&quot;,
+      &quot;Mongolian Cyrillic text&quot;,
+      &quot;traditional script text&quot;,
+      &quot;infographic icons&quot;,
+      &quot;cartoon elements&quot;,
+      &quot;busy UI graphics&quot;,
+      &quot;borders&quot;,
+      &quot;people&quot;
+    ]
+  },
+  &quot;rendering_style&quot;: &quot;ultra realistic aerial Mongolian national park photography blended with premium graphic design typography, sharp print-quality details, cinematic atmosphere, luxury wilderness tourism campaign poster, dramatic Terelj valley mood, granite rock formations, Turtle Rock, pine forests, winding river, open steppe, no infographic graphics, no Korean text, no Cyrillic text, no traditional Mongolian script, clean premium layout&quot;
+}</pre>
+          </details>
+          <details class="prompt-box">
+            <summary>Kling 4K video prompt харах</summary>
+            <button class="copy-btn" data-copy-target="terelj-kling">Copy Kling prompt</button>
+            <pre id="terelj-kling">Ultra cinematic 5-second motion poster animation of TERELJ at golden blue hour, based on a luxury vertical Mongolian wilderness travel poster. Keep all typography perfectly fixed and stable. The giant gold “TERELJ” title and all editorial text remain completely still, crisp, and print-like above the national park landscape.
+
+Only the scenery moves: dramatic clouds drift slowly across the warm sunset sky, golden light transitions into deep blue-hour twilight, the Terelj River shimmers with gold, turquoise, and deep teal reflections. Soft mist moves through the valley without covering the camera, pine forests sway subtly, distant ger camp and lodge lights glow brighter, tiny vehicle light trails move along curved valley roads, small campfire glows flicker near remote retreats.
+
+The scene feels alive, timeless, remote and dreamlike: Turtle Rock glows as the central natural icon, Aryabal Meditation Temple is softly lit on the hillside, granite formations rise across the valley, open grasslands move in gentle wind, pine slopes darken into blue hour, mountain ridges layer beneath drifting clouds, warm light pulses around ger camps, trails and roads.
+
+Motion style: elegant, smooth, cinematic, premium wilderness tourism campaign, slightly accelerated environmental motion, peaceful but grand natural atmosphere, controlled luxury motion, never chaotic.
+
+Camera: subtle push-in toward Turtle Rock and Terelj valley, micro parallax between foreground grassland and river, midground granite cliffs and pine forests, distant temple, mountains and sky, gentle aerial drift for scale and serenity.
+
+Lighting: high contrast golden-hour into blue hour, amber sunset fading into deep navy sky, gold typography stays sharp and static, reflections dance softly across the river, granite faces glow warmly against the darker valley.
+
+Mood: luxury Mongolian wilderness sanctuary, dreamlike national park landscape, ultra realistic granite valley beauty, premium nature editorial commercial, sharp rock, forest, river and steppe details.
+
+Negative prompt: no people, no crowds, no Korean text, no Cyrillic text, no Mongolian script, no city skyline, no palace, no pond, no ducks, no royal tombs, no Korean temples, no Gyeongju, no ocean, no tropical island, no skyscrapers, no text distortion, no typography movement, no warped letters, no flickering title, no fog over camera, no chaotic camera, no fantasy landscape, no low quality, no blur.
+
+Vertical 2:3 aspect ratio.</pre>
+          </details>
+        </div>
+      </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kling">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Kling 4K<br>core notes</h2>
+          <p>Notion page-ийн Korean guide хэсгийг Монгол болгож товчлон оруулав. Бодит үнэ, mode, credit-ийн мэдээлэл өөрчлөгдөж болох тул publish хийхээс өмнө Kling dashboard дээр дахин шалгаарай.</p>
+        </div>
+        <div class="note-grid">
+          <div class="note">
+            <h3>Гол боломжууд</h3>
+            <ul>
+              <li>Native 4K rendering - upscale биш, эхнээсээ өндөр нягтаршилтай output үүсгэх workflow.</li>
+              <li>60fps support - хурдан хөдөлгөөн, camera drift, motion poster дээр илүү smooth мэдрэмж өгнө.</li>
+              <li>Audio болон multi-shot workflow - campaign film, short ad, travel motion poster-д тохиромжтой.</li>
+              <li>Physics болон материалын хөдөлгөөн сайжирсан тул ус, үүл, гэрэл, утаа, манан зэрэг scene motion дээр ашигтай.</li>
+            </ul>
+          </div>
+          <div class="note">
+            <h3>Motion poster rule</h3>
+            <ul>
+              <li>Typography хөдөлгөхгүй. Том title болон editorial text бүгд fixed байна.</li>
+              <li>Зөвхөн background scenery хөдөлнө: үүл, усны reflection, city light, mist, traffic trail.</li>
+              <li>Camera movement маш зөөлөн: subtle push-in, micro parallax, controlled luxury motion.</li>
+              <li>Negative prompt дээр text distortion, warped letters, flickering title заавал хориглоно.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">Produced for Trend Click AI · Local HTML version · Updated for Mongolian poster workflow</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.innerText);
+          const original = button.textContent;
+          button.textContent = "Copied";
+          setTimeout(() => button.textContent = original, 1200);
+        } catch (error) {
+          button.textContent = "Copy failed";
+          setTimeout(() => button.textContent = "Copy", 1200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
